@@ -6,8 +6,29 @@ function LOC(s){var p=s.split(':');var dir=p[0]==='@@P'?'programs/':p[0]==='@@C'
 (function(){
   // mobile menu
   var btn=document.getElementById('menuBtn'), nav=document.getElementById('nav');
-  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
-  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+  if(nav&&!nav.querySelector('.nav-cta')){
+    var hdrCta=document.querySelector('header.site > .wrap > a.btn');
+    if(hdrCta){
+      var mCta=document.createElement('a');
+      mCta.className='nav-cta';
+      mCta.href=hdrCta.href;
+      mCta.target='_blank';
+      mCta.rel='noopener';
+      mCta.innerHTML=hdrCta.innerHTML;
+      nav.appendChild(mCta);
+    }
+  }
+  btn.addEventListener('click',function(){
+    var o=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',o);
+    if(o&&sp&&!sp.hidden){sp.hidden=true;sBtn.setAttribute('aria-expanded','false')}
+  });
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+  document.addEventListener('click',function(e){
+    if(nav.classList.contains('open')&&!e.target.closest('header.site')){
+      nav.classList.remove('open');btn.setAttribute('aria-expanded','false');
+    }
+  });
 
   var B='https://careers.owu.edu/';
   // task finder
@@ -56,6 +77,7 @@ function LOC(s){var p=s.split(':');var dir=p[0]==='@@P'?'programs/':p[0]==='@@C'
     var tag=(e.target.tagName||'').toLowerCase();
     if(e.key==='/'&&sp.hidden&&tag!=='input'&&tag!=='textarea'){e.preventDefault();spOpen()}
     else if(e.key==='Escape'&&!sp.hidden){spCloseFn()}
+    else if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}
   });
   q&&q.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.value.trim()){spQ.value=q.value;spOpen()}});
 
