@@ -292,12 +292,12 @@ nav.main a.active{color:#fff!important;background:rgba(255,255,255,.18)!importan
 @media (max-width:560px){.tiles{grid-template-columns:1fr}}
 .hs-band{padding-block:0 80px}
 .hs-inner > *{min-width:0}
-.hs-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--red);color:#fff;border-radius:22px;padding:40px 36px}
+.hs-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(135deg,#1D2D44 0%,#263B59 100%);color:#fff;border-radius:22px;padding:40px 36px;box-shadow:0 18px 40px -24px rgba(15,23,42,.45)}
 @media (max-width:560px){.hs-inner{padding:28px 22px}}
 .hs-band h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
 .hs-band p{color:var(--on-deep-muted);margin-top:8px;max-width:34rem}
 .foot{display:grid!important;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
-footer{background:var(--red);color:var(--on-deep-muted);border-top:0!important;padding-block:48px!important}
+footer{background:#1A1C22;color:#CBD5E1;border-top:0!important;padding-block:48px!important}
 footer b{display:block;color:#fff;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
 footer nav{display:grid;gap:6px}
 footer a{color:#fff;text-decoration:none}
@@ -738,7 +738,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .lab-link{text-decoration:none;color:inherit;transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .2s ease,box-shadow .22s ease}
 .lab-link:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 16px 30px -22px rgba(120,20,30,.45)}
 .lab-link .go{margin-top:auto;padding-top:6px;font-weight:700;font-size:.86rem;color:var(--red)}
-footer{border-top:4px solid var(--blue)!important}
+footer{border-top:4px solid var(--red)!important}
 footer nav a{width:fit-content;padding:2px 0;transition:opacity .15s,transform .15s}
 footer nav a:hover{opacity:1;transform:translateX(2px)}
 .to-top{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:68;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(30,10,14,.35);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s,border-color .2s,color .2s}
