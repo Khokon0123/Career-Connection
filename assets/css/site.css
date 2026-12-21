@@ -399,6 +399,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ov > *{min-width:0}
 .prose p{color:var(--ink);font-size:1.05rem;max-width:42rem}
 .prose p + p{margin-top:14px}
+.prose .acc{margin:28px 0}
+.prose .acc + .acc{margin-top:-16px}
 .prose a:not(.btn){color:var(--red);font-weight:600}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
 .catalyst{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center}
