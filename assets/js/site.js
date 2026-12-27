@@ -51,7 +51,7 @@ function LOC(s){var p=s.split(':');var dir=p[0]==='@@P'?'programs/':p[0]==='@@C'
     v=(v||'').trim().toLowerCase();
     var hits=tasks.filter(function(t){return !v||(t[0]+' '+t[1]).toLowerCase().indexOf(v)>-1});
     var list=v?hits:tasks.slice(0,6);
-    chips.innerHTML=list.map(function(t){return '<a class="chip" href="'+(t[2].indexOf('@@')===0?LOC(t[2]):B+t[2])+'"'+(t[2].indexOf('@@')===0?'':' target="_blank" rel="noopener"')+'>'+t[0]+' <span class="arrow">→</span></a>'}).join('');
+    chips.innerHTML=list.map(function(t){return '<a class="chip" href="'+(t[2].indexOf('@@')===0?LOC(t[2]):B+t[2])+'"'+(t[2].indexOf('@@')===0?'':' target="_blank" rel="noopener"')+'>'+t[0]+'</a>'}).join('');
     nores.hidden=list.length>0;
   }
   q&&q.addEventListener('input',function(){render(q.value)});
@@ -117,7 +117,7 @@ function LOC(s){var p=s.split(':');var dir=p[0]==='@@P'?'programs/':p[0]==='@@C'
     var a=aud[i];
     [].forEach.call(tabs.children,function(t,k){t.setAttribute('aria-selected',k===i)});
     panel.setAttribute('aria-labelledby','tab-'+a.id);
-    panel.innerHTML='<div class="panel"><figure><img src="'+a.img+'" alt="'+a.alt+'"></figure><div><h3>'+a.h+'</h3><p>'+a.p+'</p><div class="links">'+a.links.map(function(l){var ext=/^https?:/.test(l[1]);return '<a'+(ext?' target="_blank" rel="noopener"':'')+' href="'+l[1]+'">'+l[0]+' <span class="arrow">→</span></a>'}).join('')+'</div></div></div>';
+    panel.innerHTML='<div class="panel"><figure><img src="'+a.img+'" alt="'+a.alt+'"></figure><div><h3>'+a.h+'</h3><p>'+a.p+'</p><div class="links">'+a.links.map(function(l){var ext=/^https?:/.test(l[1]);return '<a'+(ext?' target="_blank" rel="noopener"':'')+' href="'+l[1]+'">'+l[0]+'</a>'}).join('')+'</div></div></div>';
   }
   [].forEach.call(tabs.children,function(t,i){t.addEventListener('click',function(){show(i)})});
   show(0);
@@ -322,7 +322,7 @@ function LOC(s){var p=s.split(':');var dir=p[0]==='@@P'?'programs/':p[0]==='@@C'
         var l=(it.querySelector('link')||{}).textContent||'https://owu.joinhandshake.com/events';
         var d=(it.querySelector('pubDate')||{}).textContent||'Upcoming';
         var desc=((it.querySelector('description')||{}).textContent||'').replace(/<[^>]+>/g,'').slice(0,120);
-        return '<a class="hs-ev" href="'+l+'" target="_blank" rel="noopener"><small>'+d+'</small><b>'+t+'</b><p>'+desc+'</p><span class="go">Register in Handshake <span class="arrow">→</span></span></a>';
+        return '<a class="hs-ev" href="'+l+'" target="_blank" rel="noopener"><small>'+d+'</small><b>'+t+'</b><p>'+desc+'</p><span class="go">Register in Handshake</span></a>';
       }).join('');
     }).catch(function(){/* keep server-rendered Handshake fallback cards */});
   });
